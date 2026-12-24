@@ -1,0 +1,19 @@
+name: Proponer un cambio
+description: Una función nueva o una mejora
+title: "[Cambio] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problema
+    attributes:
+      label: Qué problema resuelve
+      description: Cuenta el problema antes que la solución.
+    validations:
+      required: true
+  - type: textarea
+    id: terminado
+    attributes:
+      label: Terminado cuando
+      placeholder: "- [ ] ..."
+    validations:
+      required: true

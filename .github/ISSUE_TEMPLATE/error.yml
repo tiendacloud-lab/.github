@@ -1,0 +1,31 @@
+name: Reportar un error
+description: Algo no funciona como debería
+title: "[Error] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: que-pasa
+    attributes:
+      label: Qué pasa
+      description: Pega el mensaje exacto, sin contraseñas ni tokens.
+    validations:
+      required: true
+  - type: textarea
+    id: repetir
+    attributes:
+      label: Cómo repetirlo
+      placeholder: |
+        1. ...
+        2. ...
+    validations:
+      required: true
+  - type: dropdown
+    id: entorno
+    attributes:
+      label: Dónde ocurre
+      options:
+        - Producción
+        - Pruebas
+        - Mi máquina
+    validations:
+      required: true
