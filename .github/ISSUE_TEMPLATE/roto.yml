@@ -1,0 +1,6 @@
+name: Formulario roto
+body:
+  - type: textarea
+    id: detalle
+    attributes:
+      label: Detalle
