@@ -1,0 +1,36 @@
+# Pruebas comunes para cualquier servicio de Node.js de la organización.
+name: Pruebas de Node
+
+on:
+  workflow_call:
+    inputs:
+      versiones:
+        description: Versiones de Node.js, como lista JSON
+        type: string
+        default: "[22, 24]"
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  pruebas:
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ${{ fromJSON(inputs.versiones) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Instalar dependencias
+        if: ${{ hashFiles('package-lock.json') != '' }}
+        run: npm ci
+      - name: Correr las pruebas
+        run: npm test
